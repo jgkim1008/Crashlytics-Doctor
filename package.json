@@ -1,0 +1,37 @@
+{
+  "name": "crash-doctor",
+  "version": "0.1.0",
+  "description": "Read-only crash triage: fetch Crashlytics issues and diagnose them against a local iOS/AOS repo using an agent CLI (agy or Claude Code).",
+  "license": "MIT",
+  "author": "jgkim1008",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jgkim1008/crash-doctor.git"
+  },
+  "keywords": [
+    "crashlytics",
+    "firebase",
+    "crash-triage",
+    "mcp",
+    "cli",
+    "ios"
+  ],
+  "type": "module",
+  "bin": {
+    "crash-doctor": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "yaml": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

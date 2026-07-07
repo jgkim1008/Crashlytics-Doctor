@@ -1,0 +1,22 @@
+node_modules/
+dist/
+reports/
+*.log
+.env
+.DS_Store
+
+# never commit service account keys
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# private project registry (real Firebase project ids + local repo paths)
+config/projects.yaml
+
+# per-repo diagnostic knowledge is private; only shared/_-prefixed files are public
+contexts/*.md
+!contexts/_*.md
+
+# local claude code settings
+.claude/settings.local.json

@@ -1,0 +1,37 @@
+# crash-doctor project registry — copy to projects.yaml and fill in your own.
+#   cp config/projects.example.yaml config/projects.yaml
+# projects.yaml is gitignored: it holds real Firebase project ids and local paths.
+
+# ---- global settings ----
+# Default diagnosis backend: agy | claude. CLI --backend overrides per run.
+# claude runs on your Claude plan; agy uses the free Antigravity quota.
+backend: agy
+# Model for the claude backend (CLI --model overrides).
+# claudeModel: claude-sonnet-4-6
+# agy model for headless diagnosis. Without this agy defaults to Gemini Flash;
+# if that quota is out, runs silently produce no output. `agy models` lists names.
+# agyModel: "Claude Sonnet 4.6 (Thinking)"
+# Extra args per run (escape hatch, usually leave commented)
+# agyExtraArgs: []
+# claudeExtraArgs: []
+
+projects:
+  my-app-ios:
+    firebaseProject: my-app-prod        # your real Firebase project id
+    repoPath: ~/repos/my-app-ios        # local clone the agent reads (read-only)
+    platform: ios                       # selects contexts/_ios-common.md automatically
+    context:
+      - my-app-ios.md                   # repo-specific knowledge (see contexts/_example-project.md)
+    # appId: "1:1234567890:ios:abc123"  # pin only if the project has >1 app of this platform
+    # serviceAccountKey: ~/keys/my-app.json  # only if not using `firebase login`
+
+  # --- onboarding an Android project needs ZERO code changes ---
+  # 1) add "android" to the Platform type in src/types.ts
+  # 2) create contexts/_android-common.md
+  # 3) register it:
+  # my-app-android:
+  #   firebaseProject: my-app-prod
+  #   repoPath: ~/repos/my-app-android
+  #   platform: android
+  #   context:
+  #     - my-app-android.md
