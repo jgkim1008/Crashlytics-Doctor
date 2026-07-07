@@ -31,14 +31,40 @@ npm install
 # 로컬 레포 경로가 들어가므로 커밋되지 않습니다)
 cp config/projects.example.yaml config/projects.yaml
 
-# Antigravity CLI (에이전트 런타임) — 무료 Google 계정 로그인으로 사용 가능
+# Antigravity CLI (기본 `agy` 백엔드) — 무료 Google 계정 로그인으로 사용 가능
 curl -fsSL https://antigravity.google/cli/install.sh | bash   # ~/.local/bin/agy 설치
 agy      # 최초 실행: Google로 로그인한 뒤 종료
+
+# (선택) Claude Code — agy 대신 `claude` 백엔드를 쓸 때만 필요
+npm install -g @anthropic-ai/claude-code
+claude   # 최초 실행: 로그인
 
 # Crashlytics MCP 인증
 npm install -g firebase-tools
 firebase login
 ```
+
+## 백엔드: agy vs claude
+
+진단은 **교체 가능한 에이전트 백엔드** 위에서 돌아갑니다. 이슈 조회(`list`,
+`issues`, `diagnose --top`)는 이 백엔드를 쓰지 않습니다 — 해당 경로는 Crashlytics
+MCP 서버를 직접 호출하며 항상 무료입니다.
+
+| 백엔드 | 런타임 | 비용 | 읽기 전용 보장 |
+| --- | --- | --- | --- |
+| `agy` *(기본값)* | Antigravity CLI | 무료 Google 계정 쿼터 | 프롬프트로 강제 |
+| `claude` | Claude Code (`claude -p`) | 본인 Claude 플랜 | `--allowedTools Read,Grep,Glob,mcp__crashlytics` (Bash/Edit/Write 자동 거부) |
+
+선택 우선순위: CLI `--backend` > `projects.yaml`의 `backend:` > 기본값 (`agy`).
+
+```bash
+npm run dev -- diagnose <project> <issue-id> --backend claude   # 이번 실행만
+npm run dev -- diagnose <project> <issue-id> --backend agy
+```
+
+또는 `projects.yaml`에 기본값을 지정하세요 (`backend: claude`). `--model`은 활성
+백엔드에 맞춰 매핑됩니다: agy는 agy 모델명(`"Claude Sonnet 4.6 (Thinking)"`),
+claude는 별칭 / 전체 id(`opus`, `claude-opus-4-8`).
 
 ## 사용법
 

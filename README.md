@@ -31,14 +31,40 @@ npm install
 # Firebase project ids and local repo paths)
 cp config/projects.example.yaml config/projects.yaml
 
-# Antigravity CLI (the agent runtime) — free Google account login works
+# Antigravity CLI (the default `agy` backend) — free Google account login works
 curl -fsSL https://antigravity.google/cli/install.sh | bash   # installs ~/.local/bin/agy
 agy      # first run: sign in with Google, then quit
+
+# (optional) Claude Code — only if you want the `claude` backend instead of agy
+npm install -g @anthropic-ai/claude-code
+claude   # first run: sign in
 
 # Crashlytics MCP auth
 npm install -g firebase-tools
 firebase login
 ```
+
+## Backends: agy vs claude
+
+Diagnosis runs on a **swappable agent backend**. Issue listing (`list`,
+`issues`, `diagnose --top`) never uses it — that path talks to the Crashlytics
+MCP server directly and is always free.
+
+| Backend | Runtime | Cost | Read-only enforcement |
+| --- | --- | --- | --- |
+| `agy` *(default)* | Antigravity CLI | free Google-account quota | via the prompt |
+| `claude` | Claude Code (`claude -p`) | your Claude plan | `--allowedTools Read,Grep,Glob,mcp__crashlytics` (Bash/Edit/Write auto-denied) |
+
+Selection order: CLI `--backend` > `projects.yaml` `backend:` > default (`agy`).
+
+```bash
+npm run dev -- diagnose <project> <issue-id> --backend claude   # this run only
+npm run dev -- diagnose <project> <issue-id> --backend agy
+```
+
+Or set a default in `projects.yaml` (`backend: claude`). `--model` maps to the
+active backend: an agy model name (`"Claude Sonnet 4.6 (Thinking)"`) for agy, or
+an alias / full id (`opus`, `claude-opus-4-8`) for claude.
 
 ## Use
 
