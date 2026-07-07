@@ -1,5 +1,7 @@
 # Crashlytics-Doctor
 
+**English** | [한국어](./README.ko.md)
+
 Read-only crash triage across multiple mobile projects. Fetches a Crashlytics
 issue via the Firebase MCP server, explores the relevant local repo with
 **Antigravity CLI (agy)**, and returns a root-cause diagnosis + suggested fix.
