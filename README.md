@@ -1,4 +1,4 @@
-# crash-doctor
+# Crashlytics-Doctor
 
 Read-only crash triage across multiple mobile projects. Fetches a Crashlytics
 issue via the Firebase MCP server, explores the relevant local repo with
@@ -14,7 +14,7 @@ issue via the Firebase MCP server, explores the relevant local repo with
 ```
 ~/repos/
 ├─ <target repos>          ← diagnosis targets (read-only)
-└─ crash-doctor/           ← this tool
+└─ crashlytics-doctor/     ← this tool
      ├─ config/projects.yaml   # registry: Firebase → repo → platform
      ├─ contexts/               # shared + per-repo diagnostic knowledge
      └─ src/
@@ -76,7 +76,7 @@ it is auto-discovered via `firebase_list_apps`, or pin `appId:` in
 
 agy reads MCP servers from a dedicated `mcp_config.json`. As of v1.0.x the
 project-local config is discovered but silently ignored — only the HOME-level
-file actually spawns servers. So crash-doctor **merges** a `crashlytics` entry
+file actually spawns servers. So Crashlytics-Doctor **merges** a `crashlytics` entry
 into `~/.gemini/antigravity-cli/mcp_config.json` (or the post-migration
 `~/.gemini/config/mcp_config.json`) for the duration of the run, then restores
 the previous file exactly. Your own MCP servers are untouched.
@@ -84,7 +84,7 @@ the previous file exactly. Your own MCP servers are untouched.
 ## Known agy caveats
 
 - Print mode (`-p`) pins the model (Gemini 3.5 Flash); no headless model override.
-- Some agy versions dropped stdout in print mode under subprocesses; crash-doctor
+- Some agy versions dropped stdout in print mode under subprocesses; Crashlytics-Doctor
   warns if that happens (fallback: run `agy` interactively in the repo).
 - Free-tier quota is aggressive and shared across Antigravity surfaces; check `/usage`.
 - Headless runs can hang on tool-approval prompts; `--skip-permissions` bypasses

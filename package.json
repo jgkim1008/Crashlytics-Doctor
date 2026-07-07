@@ -1,12 +1,12 @@
 {
-  "name": "crash-doctor",
+  "name": "crashlytics-doctor",
   "version": "0.1.0",
   "description": "Read-only crash triage: fetch Crashlytics issues and diagnose them against a local iOS/AOS repo using an agent CLI (agy or Claude Code).",
   "license": "MIT",
   "author": "jgkim1008",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jgkim1008/crash-doctor.git"
+    "url": "https://github.com/jgkim1008/Crashlytics-Doctor.git"
   },
   "keywords": [
     "crashlytics",
@@ -18,7 +18,7 @@
   ],
   "type": "module",
   "bin": {
-    "crash-doctor": "./dist/cli.js"
+    "crashlytics-doctor": "./dist/cli.js"
   },
   "scripts": {
     "build": "tsc",

@@ -1,7 +1,7 @@
-# crash-doctor 명령어 치트시트
+# Crashlytics-Doctor 명령어 치트시트
 
 > 모든 명령은 **프로젝트 루트**에서 실행합니다.
-> `npm run dev -- ...` 의 `--` 뒤부터가 crash-doctor에 전달되는 인자입니다.
+> `npm run dev -- ...` 의 `--` 뒤부터가 crashlytics-doctor에 전달되는 인자입니다.
 
 기본 backend/model은 `config/projects.yaml`의 설정을 따릅니다
 (`backend: claude`면 본인 Claude 사용량을 씁니다).

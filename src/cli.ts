@@ -21,7 +21,7 @@ import {
 const program = new Command();
 
 program
-  .name("crash-doctor")
+  .name("crashlytics-doctor")
   .description("Read-only crash triage across multiple mobile projects.")
   .version("0.1.0");
 
@@ -206,7 +206,7 @@ program
       console.log(JSON.stringify(payload, null, 2));
     } else if (!opts.json) {
       console.error(
-        `\n  diagnose one:  crash-doctor diagnose <project> <issue-id> --out ./reports`
+        `\n  diagnose one:  crashlytics-doctor diagnose <project> <issue-id> --out ./reports`
       );
     }
   });

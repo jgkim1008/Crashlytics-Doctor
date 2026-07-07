@@ -207,7 +207,7 @@ async function withFirebaseRc<T>(
 
 /** Persistent dir holding a .firebaserc so an interactive agy MCP server knows the project. */
 function interactiveConfigDir(project: ResolvedProject): string {
-  return join(homedir(), ".gemini", "crash-doctor", project.id);
+  return join(homedir(), ".gemini", "crashlytics-doctor", project.id);
 }
 
 /**
@@ -343,7 +343,7 @@ async function withClaudeMcpConfig<T>(
   project: ResolvedProject,
   fn: (configPath: string) => Promise<T>
 ): Promise<T> {
-  const dir = mkdtempSync(join(tmpdir(), "crash-doctor-mcp-"));
+  const dir = mkdtempSync(join(tmpdir(), "crashlytics-doctor-mcp-"));
   const file = join(dir, "mcp_config.json");
   const config = {
     mcpServers: { crashlytics: crashlyticsServerEntry(project, project.repoPath) },

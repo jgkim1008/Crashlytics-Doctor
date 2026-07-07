@@ -1,4 +1,4 @@
-# crash-doctor project registry — copy to projects.yaml and fill in your own.
+# crashlytics-doctor project registry — copy to projects.yaml and fill in your own.
 #   cp config/projects.example.yaml config/projects.yaml
 # projects.yaml is gitignored: it holds real Firebase project ids and local paths.
 

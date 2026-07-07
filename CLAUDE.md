@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`crash-doctor` is a **read-only** crash-triage CLI. Given a project id and a Crashlytics issue id, it fetches the issue via the Firebase Crashlytics MCP server, has an agent explore the target repo locally, and emits a root-cause diagnosis + suggested fix as Markdown. It never edits the target repo — the prompt in `agent.ts` enforces read-only, and the tool itself only *reads* target repos.
+`crashlytics-doctor` (Crashlytics-Doctor) is a **read-only** crash-triage CLI. Given a project id and a Crashlytics issue id, it fetches the issue via the Firebase Crashlytics MCP server, has an agent explore the target repo locally, and emits a root-cause diagnosis + suggested fix as Markdown. It never edits the target repo — the prompt in `agent.ts` enforces read-only, and the tool itself only *reads* target repos.
 
 ## Commands
 

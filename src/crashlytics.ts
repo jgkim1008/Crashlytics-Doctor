@@ -55,7 +55,7 @@ export async function withCrashlyticsMcp<T>(
   project: ResolvedProject,
   fn: (client: McpClient) => Promise<T>
 ): Promise<T> {
-  const dir = mkdtempSync(join(tmpdir(), "crash-doctor-mcp-"));
+  const dir = mkdtempSync(join(tmpdir(), "crashlytics-doctor-mcp-"));
   writeFileSync(
     join(dir, ".firebaserc"),
     JSON.stringify({ projects: { default: project.firebaseProject } })
@@ -139,7 +139,7 @@ export async function withCrashlyticsMcp<T>(
     await rpc("initialize", {
       protocolVersion: "2024-11-05",
       capabilities: {},
-      clientInfo: { name: "crash-doctor", version: "0.1.0" },
+      clientInfo: { name: "crashlytics-doctor", version: "0.1.0" },
     });
     notify("notifications/initialized", {});
     return await fn(client);
