@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/jgkim1008-crashlytics-doctor-badge.png)](https://mseep.ai/app/jgkim1008-crashlytics-doctor)
+
 # Crashlytics-Doctor
 
 **English** | [한국어](./README.ko.md)
